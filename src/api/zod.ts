@@ -37,6 +37,7 @@ export const respostaChatSchema: z.ZodType<RespostaChat> = z.object({
   versao_base: z.string(),
   trace_id: z.string(),
   latencia_ms: z.number().int(),
+  atendimento_id: z.string().nullable().optional(),
 });
 
 export const alertaIncidenteSchema: z.ZodType<AlertaIncidente> = z.object({

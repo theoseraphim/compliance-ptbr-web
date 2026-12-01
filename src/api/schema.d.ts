@@ -143,6 +143,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/atendimentos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fila de atendimentos */
+        get: operations["listar_api_v1_atendimentos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atendimentos/{atendimento_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Atendimento com a conversa */
+        get: operations["obter_api_v1_atendimentos__atendimento_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atendimentos/{atendimento_id}/mensagens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enviar mensagem no atendimento (cliente ou atendente) */
+        post: operations["enviar_mensagem_api_v1_atendimentos__atendimento_id__mensagens_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/atendimentos/{atendimento_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mudar o status do atendimento (atendente) */
+        post: operations["mudar_status_api_v1_atendimentos__atendimento_id__status_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suporte": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Abrir um chamado de suporte */
+        post: operations["abrir_chamado_api_v1_suporte_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Avaliar uma resposta (útil / não útil) */
+        post: operations["feedback_api_v1_feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Registro das últimas respostas (log, mascarado) */
+        get: operations["registro_api_v1_registro_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/triagem": {
         parameters: {
             query?: never;
@@ -224,6 +343,61 @@ export interface components {
             gerado_por: "llm" | "regras";
             /** Simulado */
             simulado: boolean;
+        };
+        /** Atendimento */
+        Atendimento: {
+            /** Id */
+            id: string;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "aberto" | "em_atendimento" | "resolvido";
+            /**
+             * Origem
+             * @enum {string}
+             */
+            origem: "chat" | "suporte";
+            /** Assunto */
+            assunto: string;
+            /** Motivo */
+            motivo: string | null;
+            /** Data Referencia */
+            data_referencia: string | null;
+            /** Quantidade Mensagens */
+            quantidade_mensagens: number;
+            /** Ultimo Autor */
+            ultimo_autor: ("cliente" | "atendente" | "sistema") | null;
+            /** Resposta Id */
+            resposta_id: string | null;
+            /** Pergunta */
+            pergunta: string;
+            /** Resposta Assistente */
+            resposta_assistente: string | null;
+            /** Citacoes */
+            citacoes: string[];
+            /** Mensagens */
+            mensagens: components["schemas"]["MensagemAtendimento"][];
+        };
+        /** AtualizarStatusAtendimento */
+        AtualizarStatusAtendimento: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "aberto" | "em_atendimento" | "resolvido";
+            /** Sessao Id */
+            sessao_id?: string | null;
         };
         /** Aviso */
         Aviso: {
@@ -335,6 +509,25 @@ export interface components {
             /** Detalhe */
             detalhe: string;
         };
+        /** FeedbackRegistrado */
+        FeedbackRegistrado: {
+            /**
+             * Ok
+             * @constant
+             */
+            ok: true;
+        };
+        /** FeedbackRequest */
+        FeedbackRequest: {
+            /** Resposta Id */
+            resposta_id: string;
+            /** Util */
+            util: boolean;
+            /** Comentario */
+            comentario?: string | null;
+            /** Sessao Id */
+            sessao_id?: string | null;
+        };
         /**
          * Fracao
          * @description Métrica sempre com numerador e denominador. `numerador` é inteiro, exceto no MRR (soma de 1/posição).
@@ -392,6 +585,20 @@ export interface components {
             /** Alertas */
             alertas: components["schemas"]["AlertaIncidente"][];
         };
+        /** ListaAtendimentos */
+        ListaAtendimentos: {
+            /** Atendimentos */
+            atendimentos: components["schemas"]["ResumoAtendimento"][];
+            /** Contagem */
+            contagem: {
+                [key: string]: number;
+            };
+            /**
+             * Escopo
+             * @enum {string}
+             */
+            escopo: "sessao" | "todos";
+        };
         /** ListaDocumentos */
         ListaDocumentos: {
             /**
@@ -408,6 +615,33 @@ export interface components {
         ListaEventos: {
             /** Eventos */
             eventos: components["schemas"]["EventoSeguranca"][];
+        };
+        /** ListaRegistros */
+        ListaRegistros: {
+            /** Registros */
+            registros: components["schemas"]["RegistroResposta"][];
+            /**
+             * Escopo
+             * @enum {string}
+             */
+            escopo: "sessao" | "todos";
+        };
+        /** MensagemAtendimento */
+        MensagemAtendimento: {
+            /** Id */
+            id: number;
+            /**
+             * Ts
+             * Format: date-time
+             */
+            ts: string;
+            /**
+             * Autor
+             * @enum {string}
+             */
+            autor: "cliente" | "atendente" | "sistema";
+            /** Texto */
+            texto: string;
         };
         /** Meta */
         Meta: {
@@ -437,6 +671,29 @@ export interface components {
             canal_humano: string;
             /** Perguntas Exemplo */
             perguntas_exemplo: components["schemas"]["PerguntaExemplo"][];
+            /** Atendimento Aberto */
+            atendimento_aberto: boolean;
+        };
+        /** NovaMensagemAtendimento */
+        NovaMensagemAtendimento: {
+            /**
+             * Autor
+             * @enum {string}
+             */
+            autor: "cliente" | "atendente";
+            /** Texto */
+            texto: string;
+            /** Sessao Id */
+            sessao_id?: string | null;
+        };
+        /** NovoChamadoSuporte */
+        NovoChamadoSuporte: {
+            /** Assunto */
+            assunto: string;
+            /** Mensagem */
+            mensagem: string;
+            /** Sessao Id */
+            sessao_id: string;
         };
         /** PerguntaExemplo */
         PerguntaExemplo: {
@@ -458,6 +715,33 @@ export interface components {
             data_referencia?: string | null;
             /** Sessao Id */
             sessao_id?: string | null;
+        };
+        /**
+         * RegistroResposta
+         * @description Uma linha do registro de respostas (log), sem IP e com a pergunta mascarada.
+         */
+        RegistroResposta: {
+            /** Id */
+            id: string;
+            /**
+             * Ts
+             * Format: date-time
+             */
+            ts: string;
+            /** Trace Id */
+            trace_id: string | null;
+            /** Status */
+            status: string;
+            /** Data Referencia */
+            data_referencia: string | null;
+            /** Pergunta Mascarada */
+            pergunta_mascarada: string;
+            /** Citacoes */
+            citacoes: string[];
+            /** Encaminhar Humano */
+            encaminhar_humano: boolean;
+            /** Latencia Ms */
+            latencia_ms: number | null;
         };
         /** RelatorioAvaliacao */
         RelatorioAvaliacao: {
@@ -532,10 +816,47 @@ export interface components {
             trace_id: string;
             /** Latencia Ms */
             latencia_ms: number;
+            /** Atendimento Id */
+            atendimento_id?: string | null;
         };
         /** RespostaSimulacao */
         RespostaSimulacao: {
             alerta: components["schemas"]["AlertaIncidente"];
+        };
+        /** ResumoAtendimento */
+        ResumoAtendimento: {
+            /** Id */
+            id: string;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "aberto" | "em_atendimento" | "resolvido";
+            /**
+             * Origem
+             * @enum {string}
+             */
+            origem: "chat" | "suporte";
+            /** Assunto */
+            assunto: string;
+            /** Motivo */
+            motivo: string | null;
+            /** Data Referencia */
+            data_referencia: string | null;
+            /** Quantidade Mensagens */
+            quantidade_mensagens: number;
+            /** Ultimo Autor */
+            ultimo_autor: ("cliente" | "atendente" | "sistema") | null;
         };
         /** ResumoDocumento */
         ResumoDocumento: {
@@ -841,6 +1162,411 @@ export interface operations {
                 };
             };
             /** @description Limite de 2 simulações por minuto */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    listar_api_v1_atendimentos_get: {
+        parameters: {
+            query?: {
+                sessao_id?: string | null;
+                status?: ("aberto" | "em_atendimento" | "resolvido") | null;
+            };
+            header?: {
+                "X-Atendente-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListaAtendimentos"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    obter_api_v1_atendimentos__atendimento_id__get: {
+        parameters: {
+            query?: {
+                sessao_id?: string | null;
+            };
+            header?: {
+                "X-Atendente-Token"?: string | null;
+            };
+            path: {
+                atendimento_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Atendimento"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Atendimento inexistente ou de outra sessão */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    enviar_mensagem_api_v1_atendimentos__atendimento_id__mensagens_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Atendente-Token"?: string | null;
+            };
+            path: {
+                atendimento_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NovaMensagemAtendimento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Atendimento"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Atendimento inexistente ou de outra sessão */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    mudar_status_api_v1_atendimentos__atendimento_id__status_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Atendente-Token"?: string | null;
+            };
+            path: {
+                atendimento_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AtualizarStatusAtendimento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Atendimento"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Atendimento inexistente ou de outra sessão */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    abrir_chamado_api_v1_suporte_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NovoChamadoSuporte"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Atendimento"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    feedback_api_v1_feedback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackRegistrado"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Resposta inexistente */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
+                };
+            };
+        };
+    };
+    registro_api_v1_registro_get: {
+        parameters: {
+            query?: {
+                sessao_id?: string | null;
+                limite?: number;
+            };
+            header?: {
+                "X-Atendente-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListaRegistros"];
+                };
+            };
+            /** @description Token de atendente ausente ou inválido (fora do modo demonstração) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido */
             429: {
                 headers: {
                     [name: string]: unknown;

@@ -1,14 +1,21 @@
 import { config } from "../config";
 import type {
+  Atendimento,
   DocumentoCompleto,
+  FeedbackRequest,
   Health,
   ListaAlertas,
+  ListaAtendimentos,
   ListaDocumentos,
+  ListaRegistros,
   Meta,
+  NovaMensagemAtendimento,
+  NovoChamadoSuporte,
   PerguntaRequest,
   RelatorioAvaliacao,
   RespostaChat,
   RespostaSimulacao,
+  StatusAtendimento,
 } from "./types";
 import { alertaIncidenteSchema, respostaChatSchema } from "./zod";
 
@@ -68,3 +75,56 @@ export async function postSimulacao(): Promise<RespostaSimulacao> {
   const data = await request<RespostaSimulacao>("/api/v1/seguranca/simulacao", { method: "POST", body: "{}" });
   return { alerta: alertaIncidenteSchema.parse(data.alerta) };
 }
+
+// ------------------------------------------------------------------ atendimento humano
+
+/** Acesso à área do atendente: token (atendente real) ou sessão do visitante (modo demonstração). */
+export interface Acesso {
+  sessaoId: string;
+  token?: string | null;
+}
+
+function cabecalhos(acesso: Acesso): Record<string, string> {
+  return acesso.token ? { "X-Atendente-Token": acesso.token } : {};
+}
+
+function query(acesso: Acesso, extra: Record<string, string | undefined> = {}): string {
+  const p = new URLSearchParams();
+  if (!acesso.token) p.set("sessao_id", acesso.sessaoId);
+  for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
+  const s = p.toString();
+  return s ? `?${s}` : "";
+}
+
+export const listAtendimentos = (acesso: Acesso, status?: StatusAtendimento) =>
+  request<ListaAtendimentos>(`/api/v1/atendimentos${query(acesso, { status })}`, { headers: cabecalhos(acesso) });
+
+export const getAtendimento = (id: string, acesso: Acesso) =>
+  request<Atendimento>(`/api/v1/atendimentos/${encodeURIComponent(id)}${query(acesso)}`, {
+    headers: cabecalhos(acesso),
+  });
+
+export const postMensagemAtendimento = (id: string, acesso: Acesso, corpo: Omit<NovaMensagemAtendimento, "sessao_id">) =>
+  request<Atendimento>(`/api/v1/atendimentos/${encodeURIComponent(id)}/mensagens`, {
+    method: "POST",
+    headers: corpo.autor === "atendente" ? cabecalhos(acesso) : {},
+    body: JSON.stringify({ ...corpo, sessao_id: acesso.sessaoId }),
+  });
+
+export const postStatusAtendimento = (id: string, acesso: Acesso, status: StatusAtendimento) =>
+  request<Atendimento>(`/api/v1/atendimentos/${encodeURIComponent(id)}/status`, {
+    method: "POST",
+    headers: cabecalhos(acesso),
+    body: JSON.stringify({ status, sessao_id: acesso.sessaoId }),
+  });
+
+export const postSuporte = (corpo: NovoChamadoSuporte) =>
+  request<Atendimento>("/api/v1/suporte", { method: "POST", body: JSON.stringify(corpo) });
+
+export const postFeedback = (corpo: FeedbackRequest) =>
+  request<{ ok: true }>("/api/v1/feedback", { method: "POST", body: JSON.stringify(corpo) });
+
+export const getRegistro = (acesso: Acesso, limite = 50) =>
+  request<ListaRegistros>(`/api/v1/registro${query(acesso, { limite: String(limite) })}`, {
+    headers: cabecalhos(acesso),
+  });
