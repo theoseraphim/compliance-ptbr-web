@@ -1,0 +1,14 @@
+# Donos por frente (revisão obrigatória nos PRs). Troque <github-nome-...> pelos usuários reais do GitHub.
+
+*                         @<github-nome-web>
+
+# Contrato e tipos gerados: mudam junto com o server
+/contracts/               @joaocoelho77 @<github-nome-web>
+/src/api/                 @joaocoelho77 @<github-nome-web>
+
+# Avaliação (página Como funciona)
+/src/components/evaluation/  @<github-nome-avaliacao> @<github-nome-web>
+
+# Segurança (página Segurança, cabeçalhos do Pages)
+/src/components/security/    @<github-nome-seguranca> @<github-nome-web>
+/public/_headers             @<github-nome-seguranca> @<github-nome-web>
