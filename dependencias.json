@@ -1,0 +1,208 @@
+{
+  "projeto": "compliance-ptbr-web",
+  "descricao": "Tudo o que precisa ser baixado para desenvolver o web. Versões exatas também em package.json e package-lock.json (use npm ci para instalar exatamente o que está no lock).",
+  "atualizado_em": "2026-12-01",
+  "estrutura_de_pastas": {
+    "pasta_raiz": "compliance-ptbr",
+    "repositorios": [
+      "compliance-ptbr/compliance-ptbr-server",
+      "compliance-ptbr/compliance-ptbr-web"
+    ],
+    "observacao": "Clone os dois repositórios lado a lado dentro de compliance-ptbr: o web lê o contrato em ../compliance-ptbr-server."
+  },
+  "ferramentas": [
+    {
+      "nome": "Git",
+      "versao": "2.40 ou mais nova",
+      "obrigatorio": true,
+      "uso": "clonar e versionar os repositórios",
+      "instalar": {
+        "windows": "winget install --id Git.Git -e",
+        "macos": "brew install git",
+        "linux": "sudo apt install git"
+      },
+      "site": "https://git-scm.com/downloads"
+    },
+    {
+      "nome": "Node.js",
+      "versao": "22 LTS (ver .nvmrc)",
+      "obrigatorio": true,
+      "uso": "rodar e compilar o web",
+      "instalar": {
+        "windows": "winget install --id OpenJS.NodeJS.LTS",
+        "macos": "brew install node@22",
+        "linux": "usar o nvm: nvm install 22"
+      },
+      "site": "https://nodejs.org/"
+    },
+    {
+      "nome": "GitHub CLI",
+      "versao": "mais recente",
+      "obrigatorio": false,
+      "uso": "criar PRs e repositórios pela linha de comando",
+      "instalar": {
+        "windows": "winget install --id GitHub.cli",
+        "macos": "brew install gh",
+        "linux": "ver https://cli.github.com/"
+      },
+      "site": "https://cli.github.com/"
+    },
+    {
+      "nome": "Python",
+      "versao": "3.12",
+      "obrigatorio": false,
+      "uso": "rodar o server local para testar o web de ponta a ponta",
+      "instalar": {
+        "windows": "winget install --id Python.Python.3.12 --scope user",
+        "macos": "brew install python@3.12",
+        "linux": "sudo apt install python3.12 python3.12-venv"
+      },
+      "site": "https://www.python.org/downloads/"
+    }
+  ],
+  "dependencias_npm": {
+    "execucao": [
+      {
+        "pacote": "@tanstack/react-query",
+        "versao": "5.108.4",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "react",
+        "versao": "19.3.1",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "react-dom",
+        "versao": "19.3.1",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "react-router",
+        "versao": "8.5.3",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "zod",
+        "versao": "4.6.7",
+        "licenca": "MIT"
+      }
+    ],
+    "desenvolvimento": [
+      {
+        "pacote": "@eslint/js",
+        "versao": "10.0.1",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@tailwindcss/vite",
+        "versao": "4.3.5",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@testing-library/dom",
+        "versao": "10.4.2",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@testing-library/jest-dom",
+        "versao": "8.0.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@testing-library/react",
+        "versao": "16.3.3",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@types/node",
+        "versao": "22.20.7",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@types/react",
+        "versao": "19.3.3",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@types/react-dom",
+        "versao": "19.3.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "@vitejs/plugin-react",
+        "versao": "6.3.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "eslint",
+        "versao": "10.16.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "eslint-plugin-react-hooks",
+        "versao": "7.1.1",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "globals",
+        "versao": "17.14.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "jsdom",
+        "versao": "31.0.1",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "license-checker-rseidelsohn",
+        "versao": "5.0.1",
+        "licenca": "BSD-3-Clause"
+      },
+      {
+        "pacote": "openapi-typescript",
+        "versao": "7.13.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "tailwindcss",
+        "versao": "4.3.5",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "typescript",
+        "versao": "5.9.3",
+        "licenca": "Apache-2.0"
+      },
+      {
+        "pacote": "typescript-eslint",
+        "versao": "8.74.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "vite",
+        "versao": "8.4.0",
+        "licenca": "MIT"
+      },
+      {
+        "pacote": "vitest",
+        "versao": "5.1.2",
+        "licenca": "MIT"
+      }
+    ],
+    "observacao": "lightningcss (dependência de build do Tailwind 4) é MPL-2.0 e não vai no bundle servido."
+  },
+  "variaveis_de_ambiente": {
+    "arquivo_modelo": ".env.example",
+    "observacao": "Tudo que começa com VITE_ é público no bundle: nunca coloque segredos."
+  },
+  "passos": {
+    "todos_os_sistemas": [
+      "npm ci",
+      "npm run dev   (http://localhost:5173; precisa do server em localhost:8000)",
+      "npm run test",
+      "npm run build",
+      "npm run sync:contract   (quando o contrato do server mudar)"
+    ]
+  }
+}
