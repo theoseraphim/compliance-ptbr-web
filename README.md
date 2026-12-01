@@ -58,7 +58,7 @@ Ver [.env.example](.env.example). `VITE_API_URL` vazio usa a mesma origem (proxy
 
 ## Deploy
 
-Site estático: **Vercel** ou **Cloudflare Pages**, conectado a este repositório, branch `main`. Build `npm ci && npm run build`; saída `dist`; `NODE_VERSION=22`; variáveis `VITE_*` no painel. `public/_redirects` (Pages) garante as rotas da SPA; na Vercel, use um rewrite de `/(.*)` para `/index.html`. `public/_headers` define a CSP (`TODO(web)`: colocar a URL do server em `connect-src`). No server, `CORS_ORIGINS` recebe exatamente a URL do site.
+Site estático: **Vercel** ou **Cloudflare Pages**, conectado a este repositório, branch `main`. Build `npm ci && npm run build`; saída `dist`; `NODE_VERSION=22`; variáveis `VITE_*` no painel. `public/_redirects` (Pages) garante as rotas da SPA; na Vercel, o `vercel.json` já faz o rewrite das rotas e define os cabeçalhos básicos. `public/_headers` define a CSP (`TODO(web)`: colocar a URL do server em `connect-src`). No server, `CORS_ORIGINS` recebe exatamente a URL do site.
 
 ## Licenças
 
