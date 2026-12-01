@@ -6,6 +6,8 @@ import { ServerStatus } from "./ServerStatus";
 const LINKS = [
   { to: "/", rotulo: "Chat" },
   { to: "/documentos", rotulo: "Documentos" },
+  { to: "/suporte", rotulo: "Suporte" },
+  { to: "/atendimento", rotulo: "Atendimento" },
   { to: "/como-funciona", rotulo: "Como funciona" },
   { to: "/seguranca", rotulo: "Segurança" },
 ];
@@ -13,7 +15,7 @@ const LINKS = [
 export function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex flex-col">
           <NavLink to="/" className="text-lg font-bold text-marca-900">
             Compliance que fala português
