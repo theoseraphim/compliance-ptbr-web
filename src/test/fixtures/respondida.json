@@ -1,0 +1,32 @@
+{
+  "id": "9b2c1f4e-6a0d-4c2b-9f0e-2d7a1b3c4d5e",
+  "status": "respondida",
+  "conclusao": "Não. O pedido de resgate só pode ser feito a partir de 30 dias corridos após a aquisição.",
+  "explicacao": "Esse é o prazo para pedir, não para receber. O prazo de pagamento não está definido na base.",
+  "citacoes": [
+    {
+      "doc_id": "REG",
+      "titulo": "Regulamento da Estrutura Horizonte",
+      "versao": "2.0",
+      "item": "7.2",
+      "trecho": "O pedido de resgate pode ser apresentado a partir de 30 dias corridos após a aquisição.",
+      "vigencia_inicio": "2026-10-01",
+      "vigencia_fim": "2026-12-31"
+    }
+  ],
+  "limite_da_informacao": "A base não define em quanto tempo o dinheiro é pago depois do pedido.",
+  "encaminhar_humano": false,
+  "motivo_encaminhamento": null,
+  "canal_humano": null,
+  "avisos": [
+    {
+      "tipo": "versao_futura",
+      "mensagem": "A versão 3.0 do regulamento, vigente a partir de 01/01/2027, muda este prazo para 15 dias. Ela ainda não vale para a data consultada.",
+      "referencia": "REG@3.0#7.2"
+    }
+  ],
+  "data_referencia": "2026-12-02",
+  "versao_base": "base-3f9a1c2",
+  "trace_id": "t-01HZX8J4K2",
+  "latencia_ms": 1840
+}

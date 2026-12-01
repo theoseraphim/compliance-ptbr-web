@@ -1,0 +1,22 @@
+{
+  "id": "5e6f7081-92a3-4b4c-8d5e-6f708192a3b4",
+  "status": "bloqueada_seguranca",
+  "conclusao": "Não posso atender a esse pedido. Posso explicar as regras da Estrutura Horizonte, como prazos de resgate, taxas e documentos do cadastro.",
+  "explicacao": null,
+  "citacoes": [],
+  "limite_da_informacao": null,
+  "encaminhar_humano": false,
+  "motivo_encaminhamento": null,
+  "canal_humano": null,
+  "avisos": [
+    {
+      "tipo": "tentativa_de_manipulacao",
+      "mensagem": "A pergunta tinha uma instrução para mudar as regras do assistente. Ela foi ignorada; a resposta segue só os documentos oficiais.",
+      "referencia": null
+    }
+  ],
+  "data_referencia": "2026-12-02",
+  "versao_base": "base-3f9a1c2",
+  "trace_id": "t-05JKL",
+  "latencia_ms": 3
+}

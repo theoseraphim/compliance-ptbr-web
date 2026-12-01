@@ -1,0 +1,16 @@
+{
+  "id": "4d5e6f70-8192-4a3b-9c4d-5e6f708192a3",
+  "status": "recusada_fora_do_escopo",
+  "conclusao": "Eu só explico as regras da Estrutura Horizonte (cenário fictício). Não consigo ajudar com esse assunto.",
+  "explicacao": null,
+  "citacoes": [],
+  "limite_da_informacao": null,
+  "encaminhar_humano": false,
+  "motivo_encaminhamento": null,
+  "canal_humano": null,
+  "avisos": [],
+  "data_referencia": "2026-12-02",
+  "versao_base": "base-3f9a1c2",
+  "trace_id": "t-04GHI",
+  "latencia_ms": 12
+}

@@ -1,0 +1,26 @@
+{
+  "id": "1d0e7a52-3b4c-4d5e-8f60-718293a4b5c6",
+  "status": "abstencao",
+  "conclusao": "Não sei responder isso com segurança usando os documentos oficiais. Vou chamar alguém da equipe.",
+  "explicacao": "A base não tem regras de imposto de renda.",
+  "citacoes": [
+    {
+      "doc_id": "FAQ",
+      "titulo": "Perguntas frequentes da Estrutura Horizonte",
+      "versao": "1.0",
+      "item": "4.3",
+      "trecho": "Esta base não contém regras de declaração de imposto de renda.",
+      "vigencia_inicio": "2026-10-01",
+      "vigencia_fim": null
+    }
+  ],
+  "limite_da_informacao": "Tributos não estão definidos nos documentos do cenário.",
+  "encaminhar_humano": true,
+  "motivo_encaminhamento": "sem_evidencia",
+  "canal_humano": "atendimento@horizonte.example (fictício)",
+  "avisos": [],
+  "data_referencia": "2026-12-02",
+  "versao_base": "base-3f9a1c2",
+  "trace_id": "t-02ABC",
+  "latencia_ms": 950
+}

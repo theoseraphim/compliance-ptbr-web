@@ -1,0 +1,35 @@
+{
+  "id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+  "status": "conflito",
+  "conclusao": "Encontrei duas regras vigentes que dizem coisas diferentes e não há regra de prioridade entre elas. Por isso não vou escolher uma. Vou chamar alguém da equipe para confirmar.",
+  "explicacao": "O item 9.2 do regulamento diz que políticas temáticas e comunicados operacionais têm o mesmo nível; quando dois documentos vigentes desse nível divergem, a divergência deve ser explicada e encaminhada para revisão humana.",
+  "citacoes": [
+    {
+      "doc_id": "TRF",
+      "titulo": "Política de transferências e mercado secundário da Estrutura Horizonte",
+      "versao": "1.0",
+      "item": "5.5",
+      "trecho": "A aprovação de uma transferência direta leva até 1 dia útil.",
+      "vigencia_inicio": "2026-10-01",
+      "vigencia_fim": null
+    },
+    {
+      "doc_id": "COM",
+      "titulo": "Comunicado operacional 01/2026 da Estrutura Horizonte",
+      "versao": "2026.01",
+      "item": "C.1",
+      "trecho": "Durante a migração do sistema de registro, a aprovação de transferências diretas passa a levar até 3 dias úteis.",
+      "vigencia_inicio": "2026-11-15",
+      "vigencia_fim": null
+    }
+  ],
+  "limite_da_informacao": "Os documentos vigentes não dizem qual regra prevalece.",
+  "encaminhar_humano": true,
+  "motivo_encaminhamento": "conflito_sem_prioridade",
+  "canal_humano": "atendimento@horizonte.example (fictício)",
+  "avisos": [],
+  "data_referencia": "2026-12-02",
+  "versao_base": "base-3f9a1c2",
+  "trace_id": "t-03DEF",
+  "latencia_ms": 40
+}
