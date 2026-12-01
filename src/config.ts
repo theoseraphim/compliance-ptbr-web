@@ -5,9 +5,9 @@ const esquema = z.object({
   VITE_API_URL: z.string().default(""),
   VITE_REPO_SERVER_URL: z
     .string()
-    .default("https://github.com/joaocoelho77/compliance-que-fala-portugues"),
-  VITE_REPO_WEB_URL: z.string().default(""),
-  VITE_USAR_LINA: z.enum(["true", "false"]).default("false"),
+    .default("https://github.com/SEU-USUARIO/compliance-ptbr-server"),
+  VITE_REPO_WEB_URL: z.string().default("https://github.com/SEU-USUARIO/compliance-ptbr-web"),
+  VITE_USAR_LINA: z.enum(["true", "false"]).default("true"),
 });
 
 const env = esquema.parse(import.meta.env);
@@ -18,4 +18,6 @@ export const config = {
   repoServerUrl: env.VITE_REPO_SERVER_URL,
   repoWebUrl: env.VITE_REPO_WEB_URL,
   usarLina: env.VITE_USAR_LINA === "true",
+  /** Nome exibido para o assistente. A Lina pode dar o tom, desde que nunca invente uma regra (vídeo oficial). */
+  nomeAssistente: env.VITE_USAR_LINA === "true" ? "Lina" : "Assistente",
 } as const;

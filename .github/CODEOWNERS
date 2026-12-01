@@ -1,6 +1,6 @@
 # Donos por frente (revisão obrigatória nos PRs). Troque <github-nome-...> pelos usuários reais do GitHub.
 
-*                         @<github-nome-web>
+*                         @SEU-USUARIO @<github-nome-web>
 
 # Contrato e tipos gerados: mudam junto com o server
 /contracts/               @joaocoelho77 @<github-nome-web>

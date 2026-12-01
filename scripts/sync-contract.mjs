@@ -5,11 +5,11 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const origem = resolve(raiz, "../server/contracts/openapi.yaml");
+const origem = resolve(raiz, "../compliance-ptbr-server/contracts/openapi.yaml");
 const destino = resolve(raiz, "contracts/openapi.yaml");
 
 if (!existsSync(origem)) {
-  console.error(`contrato do server não encontrado em ${origem} (clone o server ao lado do web)`);
+  console.error(`contrato do server não encontrado em ${origem} (clone compliance-ptbr-server ao lado de compliance-ptbr-web, dentro da pasta compliance-ptbr)`);
   process.exit(1);
 }
 copyFileSync(origem, destino);
