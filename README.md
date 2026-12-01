@@ -2,9 +2,9 @@
 
 > **Cenário 100% FICTÍCIO** (Hacklab Glina 2026, Desafio 7). Não é orientação de investimento.
 
-Interface do **Compliance que fala português**: chat com a Lina, área do atendente, suporte, documentos, avaliação e segurança. O avaliador abre o link, sem login e sem instalar nada, e em menos de 1 minuto vê **resposta com fonte**, **"não sei, vou chamar alguém"** e os **números da avaliação**.
+Interface do **Compliance que fala português**, do **THJK Team** (Théo, João, Kaique e Henrique): chat com a Lina, área do atendente, suporte, documentos, avaliação e segurança. O avaliador abre o link, sem login e sem instalar nada, e em menos de 1 minuto vê **resposta com fonte**, **"não sei, vou chamar alguém"** e os **números da avaliação**.
 
-- **Repositório principal (server: RAG, guardrails, modelos, avaliação):** https://github.com/SEU-USUARIO/compliance-ptbr-server
+- **Repositório principal (server: RAG, guardrails, modelos, avaliação):** https://github.com/theoseraphim/compliance-ptbr-server
 - **Demo:** `TODO(web)` (link público, Vercel ou Cloudflare Pages)
 
 ## Telas
@@ -30,8 +30,8 @@ Estrutura de pastas do time (o web lê o contrato do server ao lado):
 
 ```bash
 mkdir compliance-ptbr && cd compliance-ptbr
-git clone https://github.com/SEU-USUARIO/compliance-ptbr-server.git
-git clone https://github.com/SEU-USUARIO/compliance-ptbr-web.git
+git clone https://github.com/theoseraphim/compliance-ptbr-server.git
+git clone https://github.com/theoseraphim/compliance-ptbr-web.git
 ```
 
 Com o server rodando em `localhost:8000` (ver o README do server):

@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Repositório do server (fonte da verdade do contrato da API).
-  SERVER_REPO: SEU-USUARIO/compliance-ptbr-server
+  SERVER_REPO: theoseraphim/compliance-ptbr-server
 
 jobs:
   build:

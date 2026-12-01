@@ -5,8 +5,8 @@ const esquema = z.object({
   VITE_API_URL: z.string().default(""),
   VITE_REPO_SERVER_URL: z
     .string()
-    .default("https://github.com/SEU-USUARIO/compliance-ptbr-server"),
-  VITE_REPO_WEB_URL: z.string().default("https://github.com/SEU-USUARIO/compliance-ptbr-web"),
+    .default("https://github.com/theoseraphim/compliance-ptbr-server"),
+  VITE_REPO_WEB_URL: z.string().default("https://github.com/theoseraphim/compliance-ptbr-web"),
   VITE_USAR_LINA: z.enum(["true", "false"]).default("true"),
 });
 
