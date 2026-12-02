@@ -34,7 +34,7 @@ export function ConversationSidebar({
                 }`}
               >
                 <span className="line-clamp-2">{c.titulo}</span>
-                <span className="block text-xs font-normal text-slate-500">
+                <span className="block text-xs font-normal text-slate-600">
                   {c.mensagens.length} {c.mensagens.length === 1 ? "pergunta" : "perguntas"}
                 </span>
               </button>

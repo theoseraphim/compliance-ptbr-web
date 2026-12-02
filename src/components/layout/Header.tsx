@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 
 import { config } from "../../config";
 import { ServerStatus } from "./ServerStatus";
+import { FictionBanner } from "./FictionBanner";
 
 const LINKS = [
   { to: "/", rotulo: "Chat" },
@@ -15,6 +16,7 @@ const LINKS = [
 export function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
+      <FictionBanner />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex flex-col">
           <NavLink to="/" className="text-lg font-bold text-marca-900">

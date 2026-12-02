@@ -1,6 +1,6 @@
 # Cabeçalhos do Cloudflare Pages.
-# TODO(web): trocar https://SERVIDOR.example pela URL pública do server (a mesma de VITE_API_URL) antes do deploy.
+# Para a demo, adicionar a origem HTTPS verificada da API a connect-src aqui e em vercel.json.
 /*
-  Content-Security-Policy: default-src 'self'; connect-src 'self' https://SERVIDOR.example; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
