@@ -22,7 +22,7 @@ Interface do **Compliance que fala português**, do **THJK Team** (Théo, João,
 
 ## Stack
 
-Vite 8, React 19 + TypeScript (strict), Tailwind CSS 4, react-router 8, TanStack Query 5, zod 4, tipos gerados do contrato OpenAPI com openapi-typescript. Testes com Vitest + Testing Library. Node 22 (`.nvmrc`). Lista completa do que baixar, com versões e licenças: [dependencias.json](dependencias.json).
+Vite 8, React 19 + TypeScript (strict), Tailwind CSS 4, react-router 8, TanStack Query 5, zod 4, tipos gerados do contrato OpenAPI com openapi-typescript. Testes com Vitest + Testing Library. Node 24 e npm 11 ou superior (`.nvmrc`), exigidos pela ferramenta de licenças do CI. Lista completa do que baixar, com versões e licenças: [dependencias.json](dependencias.json).
 
 ## Como rodar
 
@@ -58,7 +58,14 @@ Ver [.env.example](.env.example). `VITE_API_URL` vazio usa a mesma origem (proxy
 
 ## Deploy
 
-Site estático: **Vercel** ou **Cloudflare Pages**, conectado a este repositório, branch `main`. Build `npm ci && npm run build`; saída `dist`; `NODE_VERSION=22`; variáveis `VITE_*` no painel. `public/_redirects` (Pages) garante as rotas da SPA; na Vercel, o `vercel.json` já faz o rewrite das rotas e define os cabeçalhos básicos. `public/_headers` define a CSP (`TODO(web)`: colocar a URL do server em `connect-src`). No server, `CORS_ORIGINS` recebe exatamente a URL do site.
+A demo depende de uma API pública. A configuração da Vercel usa Node 24, instala com `npm ci`, executa `npm run build` e serve `dist`. As rotas da SPA apontam para `index.html`.
+
+1. Confira que `GET /health` na origem HTTPS do server devolve o JSON da API. Defina essa origem em `VITE_API_URL` no projeto Vercel.
+2. Acrescente a mesma origem a `connect-src` em `public/_headers` (Pages) e `vercel.json` (Vercel). O build confere a igualdade das políticas e, na Vercel, exige a origem configurada.
+3. Configure `CORS_ORIGINS` no server com a origem exata do frontend. Após publicar, abra diretamente `/seguranca`, verifique o cabeçalho CSP da página e gere um alerta sintético. Confirme no navegador o POST com HTTP 200 e o alerta na lista.
+4. Registre o endereço verificado nos dois READMEs. As variáveis `VITE_*` são públicas.
+
+Referências oficiais: [headers na Vercel](https://vercel.com/docs/project-configuration/vercel-json#headers) e [arquivo _headers no Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/headers/).
 
 ## Licenças
 
@@ -70,8 +77,7 @@ A estrutura e as telas foram geradas pelo Claude Code a partir da especificaçã
 
 ## Trabalho pendente
 
-- `public/_headers`: trocar `https://SERVIDOR.example` pela URL pública do server.
-- `.github/workflows/ci.yml`: tirar o `continue-on-error` do passo que compara o contrato com a `main` do server depois do primeiro push.
+- Configurar a origem HTTPS do server nos dois cabeçalhos quando o endereço estiver disponível.
 - Link da demo neste README e no README do server.
 - Lina (decisão 5): se as imagens forem liberadas, avatar no estado vazio e no aviso de encaminhamento, com crédito no rodapé (`src/components/layout/Footer.tsx`).
 - Teste manual antes da entrega: 375 px e desktop, só teclado, leitor de tela em uma resposta de cada status.

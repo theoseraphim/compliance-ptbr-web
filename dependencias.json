@@ -25,13 +25,13 @@
     },
     {
       "nome": "Node.js",
-      "versao": "22 LTS (ver .nvmrc)",
+      "versao": "24 LTS (ver .nvmrc)",
       "obrigatorio": true,
       "uso": "rodar e compilar o web",
       "instalar": {
         "windows": "winget install --id OpenJS.NodeJS.LTS",
-        "macos": "brew install node@22",
-        "linux": "usar o nvm: nvm install 22"
+        "macos": "brew install node@24",
+        "linux": "usar o nvm: nvm install 24"
       },
       "site": "https://nodejs.org/"
     },

@@ -1,6 +1,5 @@
 import { Route, Routes } from "react-router";
 
-import { FictionBanner } from "./components/layout/FictionBanner";
 import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
 import { AtendimentoPage } from "./pages/AtendimentoPage";
@@ -18,9 +17,8 @@ export function App() {
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">
         Pular para o conteúdo
       </a>
-      <FictionBanner />
       <Header />
-      <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <Routes>
           <Route path="/" element={<ChatPage />} />
           <Route path="/documentos" element={<DocumentosPage />} />

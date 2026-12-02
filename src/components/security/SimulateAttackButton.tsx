@@ -14,18 +14,17 @@ export function SimulateAttackButton() {
         : null;
   return (
     <div className="space-y-4">
-      <Button onClick={() => sim.mutate()} disabled={sim.isPending}>
+      <Button aria-disabled={sim.isPending} onClick={() => { if (!sim.isPending) sim.mutate(); }}>
         {sim.isPending ? "Simulando…" : "Simular um ataque (dados sintéticos)"}
       </Button>
       <p className="text-sm text-slate-600">
         Nenhum sistema real é atacado; os eventos são gerados dentro do servidor com endereços de documentação.
       </p>
       {erro && <ErrorState mensagem={erro} />}
-      {sim.data && (
-        <div aria-live="polite">
-          <IncidentAlertCard alerta={sim.data.alerta} />
-        </div>
-      )}
+      <p role="status" className="sr-only">
+        {sim.isPending ? "Gerando alerta." : sim.data ? `Alerta gerado. Severidade ${sim.data.alerta.severidade}.` : ""}
+      </p>
+      {sim.data && <IncidentAlertCard alerta={sim.data.alerta} />}
     </div>
   );
 }

@@ -19,16 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Tipos gerados batem com o contrato
         run: npm run check:contract
       - name: Contrato igual ao da main do server
-        # TODO(web): remover continue-on-error quando o server publicar contracts/openapi.yaml na main.
-        continue-on-error: true
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/${SERVER_REPO}/main/contracts/openapi.yaml" -o /tmp/openapi-server.yaml
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/${SERVER_REPO}/main/contracts/openapi.yaml" -o /tmp/openapi-server.yaml
           if ! diff -q /tmp/openapi-server.yaml contracts/openapi.yaml; then
             echo "::error::contracts/openapi.yaml difere do server. Rode: npm run sync:contract"
             exit 1
