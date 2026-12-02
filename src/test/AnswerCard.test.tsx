@@ -22,7 +22,11 @@ describe("AnswerCard renderiza os 5 status do contrato", () => {
     expect(screen.getByText(/Versão futura:/)).toBeInTheDocument();
     expect(screen.queryByText("Encaminhado para um humano")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Ver fonte: Regulamento da Estrutura Horizonte, versão 2.0, item 7.2/ }));
+    const fonte = screen.getByRole("button", {
+      name: "REG v2.0 · item 7.2 — Ver fonte: Regulamento da Estrutura Horizonte",
+    });
+    expect(fonte).toHaveTextContent("REG v2.0 · item 7.2");
+    fireEvent.click(fonte);
     expect(onAbrir).toHaveBeenCalledWith(expect.objectContaining({ doc_id: "REG", versao: "2.0", item: "7.2" }));
   });
 
