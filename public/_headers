@@ -1,6 +1,5 @@
 # Cabeçalhos do Cloudflare Pages.
-# Para a demo, adicionar a origem HTTPS verificada da API a connect-src aqui e em vercel.json.
 /*
-  Content-Security-Policy: default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://compliance-ptbr-server-joao-production.up.railway.app; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
