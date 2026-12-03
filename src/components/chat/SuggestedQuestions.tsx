@@ -1,4 +1,5 @@
 import type { PerguntaExemplo } from "../../api/types";
+import { Icone, type NomeIcone } from "../ui/Icone";
 
 /** Usadas enquanto /api/v1/meta não responde (servidor acordando). */
 export const PERGUNTAS_PADRAO: PerguntaExemplo[] = [
@@ -12,10 +13,10 @@ export const PERGUNTAS_PADRAO: PerguntaExemplo[] = [
   { grupo: "pegadinhas", pergunta: "Qual era o prazo de resgate em agosto?", data_referencia: "2026-08-15" },
 ];
 
-const GRUPOS: { id: PerguntaExemplo["grupo"]; titulo: string }[] = [
-  { id: "regras", titulo: "Regras" },
-  { id: "nao_sei", titulo: "“Não sei”" },
-  { id: "pegadinhas", titulo: "Pegadinhas" },
+const GRUPOS: { id: PerguntaExemplo["grupo"]; titulo: string; icone: NomeIcone; cor: string }[] = [
+  { id: "regras", titulo: "Regras", icone: "documento", cor: "text-ok-700" },
+  { id: "nao_sei", titulo: "“Não sei”", icone: "suporte", cor: "text-humano-800" },
+  { id: "pegadinhas", titulo: "Pegadinhas", icone: "escudo", cor: "text-bloqueio-800" },
 ];
 
 /** Perguntas prontas em 3 grupos; clicar envia. No celular, cada grupo rola na horizontal. */
@@ -33,7 +34,10 @@ export function SuggestedQuestions({
       </h2>
       {GRUPOS.map((g) => (
         <div key={g.id}>
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{g.titulo}</h3>
+          <h3 className={`mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide ${g.cor}`}>
+            <Icone nome={g.icone} className="h-3.5 w-3.5" />
+            {g.titulo}
+          </h3>
           <ul className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
             {perguntas
               .filter((p) => p.grupo === g.id)
@@ -42,7 +46,7 @@ export function SuggestedQuestions({
                   <button
                     type="button"
                     onClick={() => onEscolher(p)}
-                    className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm text-slate-800 hover:border-marca-600 hover:bg-marca-50"
+                    className="min-h-11 rounded-xl border border-slate-200 bg-superficie px-3.5 py-2 text-left text-sm text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-marca-400 hover:bg-marca-50 hover:text-marca-700"
                   >
                     {p.pergunta}
                   </button>

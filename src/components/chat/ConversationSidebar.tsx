@@ -1,5 +1,6 @@
 import type { Conversa } from "../../lib/conversas";
 import { Button } from "../ui/Button";
+import { Icone } from "../ui/Icone";
 
 /** Histórico de conversas deste navegador: nova conversa, trocar e apagar. */
 export function ConversationSidebar({
@@ -18,7 +19,7 @@ export function ConversationSidebar({
   return (
     <nav aria-label="Conversas" className="space-y-3">
       <Button className="w-full" onClick={onNova}>
-        + Nova conversa
+        <Icone nome="chat" className="h-4 w-4" /> Nova conversa
       </Button>
       <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
         {conversas.map((c) => {
@@ -29,7 +30,7 @@ export function ConversationSidebar({
                 type="button"
                 onClick={() => onSelecionar(c.id)}
                 aria-current={atual ? "true" : undefined}
-                className={`min-h-11 flex-1 rounded-l-lg px-3 py-2 text-left text-sm ${
+                className={`min-h-11 flex-1 rounded-l-xl px-3 py-2 text-left text-sm transition-colors ${
                   atual ? "bg-marca-50 font-semibold text-marca-700" : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
@@ -41,10 +42,10 @@ export function ConversationSidebar({
               <button
                 type="button"
                 onClick={() => onRemover(c.id)}
-                className="min-h-11 min-w-11 rounded-r-lg text-slate-500 hover:bg-slate-100 hover:text-bloqueio-800"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-r-xl text-slate-400 hover:bg-bloqueio-50 hover:text-bloqueio-800"
                 aria-label={`Apagar a conversa "${c.titulo}"`}
               >
-                <span aria-hidden="true">✕</span>
+                <Icone nome="fechar" className="h-4 w-4" />
               </button>
             </li>
           );

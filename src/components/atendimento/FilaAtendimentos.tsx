@@ -30,7 +30,7 @@ export function FilaAtendimentos({
             type="button"
             aria-pressed={filtro === f}
             onClick={() => onFiltro(f)}
-            className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-700 aria-pressed:border-marca-600 aria-pressed:bg-marca-50 aria-pressed:text-marca-700"
+            className="min-h-11 rounded-lg border border-slate-300 bg-superficie px-3 text-sm text-slate-700 aria-pressed:border-marca-600 aria-pressed:bg-marca-50 aria-pressed:text-marca-700"
           >
             {f === "todos" ? "Todos" : STATUS_ATENDIMENTO[f].rotulo} ({f === "todos" ? total : (contagem[f] ?? 0)})
           </button>
@@ -50,7 +50,7 @@ export function FilaAtendimentos({
                 onClick={() => onSelecionar(a.id)}
                 aria-current={a.id === selecionadoId ? "true" : undefined}
                 className={`w-full rounded-xl border p-3 text-left ${
-                  a.id === selecionadoId ? "border-marca-600 bg-marca-50" : "border-slate-200 bg-white hover:border-slate-300"
+                  a.id === selecionadoId ? "border-marca-600 bg-marca-50" : "border-slate-200 bg-superficie hover:border-slate-300"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">

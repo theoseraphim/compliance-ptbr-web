@@ -13,6 +13,7 @@ import { Spinner } from "../components/ui/Spinner";
 import { config } from "../config";
 import { sessaoDoVisitante } from "../lib/armazenamento";
 import { formatarDataHora } from "../lib/dates";
+import { PageHeader } from "../components/ui/PageHeader";
 
 /**
  * As 20 perguntas mais comuns (nível "fácil" do vídeo oficial). Todas são do conjunto de desenvolvimento:
@@ -110,7 +111,7 @@ function MeusChamados() {
   return (
     <ul className="space-y-2">
       {lista.data.atendimentos.map((a) => (
-        <li key={a.id} className="rounded-xl border border-slate-200 bg-white">
+        <li key={a.id} className="rounded-xl border border-slate-200 bg-superficie">
           <button
             type="button"
             aria-expanded={aberto === a.id}
@@ -207,10 +208,13 @@ function NovoChamado() {
 export function SuportePage() {
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Suporte</h1>
-        <p className="text-slate-700">Como usar, perguntas mais comuns e contato com a equipe.</p>
-      </div>
+      <PageHeader
+        sobretitulo="Ajuda"
+        icone="suporte"
+        titulo="Suporte"
+        lina="ola"
+        descricao={<p>Como usar, perguntas mais comuns e contato com a equipe.</p>}
+      />
 
       <section aria-labelledby="como-usar" className="space-y-3">
         <h2 id="como-usar" className="text-xl font-semibold text-slate-900">
@@ -265,7 +269,7 @@ export function SuportePage() {
         </h2>
         <div className="space-y-2">
           {FAQ_APP.map((f) => (
-            <details key={f.p} className="rounded-xl border border-slate-200 bg-white p-3">
+            <details key={f.p} className="rounded-xl border border-slate-200 bg-superficie p-3">
               <summary className="cursor-pointer font-medium text-slate-900">{f.p}</summary>
               <p className="mt-2 text-sm text-slate-700">{f.r}</p>
             </details>

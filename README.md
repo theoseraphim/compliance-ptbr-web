@@ -1,8 +1,8 @@
-# compliance-ptbr-web
+# THJK Compliance · web
 
 > **Cenário 100% FICTÍCIO** (Hacklab Glina 2026, Desafio 7). Não é orientação de investimento.
 
-Interface do **Compliance que fala português**, do **THJK Team** (Théo, João, Kaique e Henrique): chat com a Lina, área do atendente, suporte, documentos, avaliação e segurança. O avaliador abre o link, sem login e sem instalar nada, e em menos de 1 minuto vê **resposta com fonte**, **"não sei, vou chamar alguém"** e os **números da avaliação**.
+Interface do **THJK Compliance** (desafio "Compliance que fala português"), do **THJK Team** (Théo, João, Kaique e Henrique): chat com a Lina, área do atendente, suporte, documentos, avaliação e segurança. O avaliador abre o link, sem login e sem instalar nada, e em menos de 1 minuto vê **resposta com fonte**, **"não sei, vou chamar alguém"** e os **números da avaliação**.
 
 - **Repositório principal (server: RAG, guardrails, modelos, avaliação):** https://github.com/theoseraphim/compliance-ptbr-server
 - **Demo:** `TODO(web)` (link público, Vercel ou Cloudflare Pages)
@@ -11,7 +11,9 @@ Interface do **Compliance que fala português**, do **THJK Team** (Théo, João,
 
 | Rota | O que faz |
 |---|---|
-| `/` Chat | Conversas salvas no navegador (nova, trocar, apagar), perguntas sugeridas (Regras, "Não sei", Pegadinhas), data da consulta com atalhos para as versões antiga e futura, resposta com status, conclusão, limite da informação, avisos de versão e chips de citação (painel com o trecho literal), copiar, avaliar útil/não útil e **acompanhar o atendimento humano** quando a resposta é encaminhada. |
+| `/` Chat | **Streaming com observabilidade**: enquanto a resposta é gerada, a Lina mostra cada etapa da pipeline ao vivo; depois, "Ver rastreamento" abre o painel com **Trace** (waterfall de spans com atributos), **Logs** e **Métricas** (latência, tokens, trechos, citações válidas, score de injeção). Se o server não tiver `/api/v1/chat/stream`, cai para `/api/v1/chat`. Conversas salvas no navegador (nova, trocar, apagar), perguntas sugeridas (Regras, "Não sei", Pegadinhas), data da consulta com atalhos para as versões antiga e futura, resposta com status, conclusão, limite da informação, avisos de versão e chips de citação (painel com o trecho literal), copiar, avaliar útil/não útil e **acompanhar o atendimento humano** quando a resposta é encaminhada. |
+| `/material` | **Material e casos de teste**: os documentos do cenário (versões e vigência) com perguntas por documento, e 26 casos do conjunto de avaliação (dev) por comportamento (resposta com fonte, cálculo, vários documentos, troca de versão por data, conflito, "não sei", fora do escopo, prompt injection), com o esperado e um botão "Testar no chat" que já envia com a data certa. |
+| `/hackathon` | O desafio, a tabela "item do enunciado → onde está", entregáveis, critérios de avaliação, diferenciais, time e datas. |
 | `/suporte` | Como usar em 3 passos, **as 20 perguntas mais comuns** (clicar pergunta no chat), dúvidas sobre o assistente, abrir chamado com a equipe e "Meus atendimentos". |
 | `/atendimento` | **Área do atendente**: fila com filtros por status, detalhe (pergunta, resposta do assistente, motivo, fontes), conversa com o cliente com respostas rápidas, assumir/resolver/reabrir e o **registro de respostas** (log mascarado). |
 | `/documentos` e `/documentos/:docId/:versao` | Documentos fictícios com selo Vigente/Futuro/Histórico na data escolhida; documento completo com âncora por item. |
@@ -19,6 +21,10 @@ Interface do **Compliance que fala português**, do **THJK Team** (Théo, João,
 | `/seguranca` | Proteções da API, simulação de ataque com dados sintéticos e alertas de incidente legíveis. |
 
 **Modo demonstração do atendimento:** com o server em `ATENDIMENTO_ABERTO=true`, a área do atendente abre sem login e cada visitante vê só os atendimentos do próprio navegador. Dá para testar o caminho completo sozinho: perguntar algo que a base não responde, abrir a área do atendente, responder e ver a resposta aparecer no chat. Com `ATENDIMENTO_ABERTO=false`, a área pede o token de atendente.
+
+## Visual
+
+Tema claro e escuro (botão no topo: claro, escuro ou igual ao sistema; aplicado antes da primeira pintura por `public/tema.js`). As cores são tokens em `src/index.css` (azul-petróleo e laranja queimado da paleta da Lina) e o tema escuro troca os mesmos tokens, então os componentes não usam `dark:`. Componentes base em `src/components/ui/`: `Card`/`CardRecurso`/`CardNumero`, `PageHeader` (faixa com uma pose da Lina), `Toast` (avisos de copiar, avaliação, atendimento aberto, servidor acordado, simulação de ataque), `Icone` (ícones próprios em SVG) e `Lina`. As imagens da Lina (kit oficial do Hacklab Glina para participantes, fora da licença MIT) ficam em `public/lina/` em WebP.
 
 ## Stack
 

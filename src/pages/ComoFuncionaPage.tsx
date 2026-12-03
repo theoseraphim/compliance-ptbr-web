@@ -10,6 +10,7 @@ import { Card } from "../components/ui/Card";
 import { EmptyState } from "../components/ui/EmptyState";
 import { Spinner } from "../components/ui/Spinner";
 import { config } from "../config";
+import { PageHeader } from "../components/ui/PageHeader";
 
 /** Os três níveis do desafio (vídeo oficial) e onde cada item aparece na demo. */
 const NIVEIS: { nivel: string; titulo: string; itens: { texto: string; onde: string; link: string }[] }[] = [
@@ -47,13 +48,18 @@ export function ComoFuncionaPage() {
   const av = useAvaliacao();
   return (
     <div className="space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold text-slate-900">Como funciona</h1>
-        <p className="text-slate-700">
-          Em compliance, uma resposta confiante e errada custa mais caro do que nenhuma resposta. Por isso{" "}
-          {config.nomeAssistente} segue três compromissos.
-        </p>
-      </div>
+      <PageHeader
+        sobretitulo="Arquitetura e avaliação"
+        icone="engrenagem"
+        titulo="Como funciona"
+        lina="explicando"
+        descricao={
+          <p>
+            Em compliance, uma resposta confiante e errada custa mais caro do que nenhuma resposta. Por isso{" "}
+            {config.nomeAssistente} segue três compromissos.
+          </p>
+        }
+      />
 
       <ol className="grid gap-3 sm:grid-cols-3">
         {[
@@ -62,7 +68,7 @@ export function ComoFuncionaPage() {
           ["Na dúvida, um humano", "Sem evidência ou com conflito, diz que não sabe e encaminha para a equipe."],
         ].map(([t, d]) => (
           <li key={t}>
-            <Card className="h-full">
+            <Card interativo className="h-full border-t-4 border-t-marca-500">
               <p className="font-semibold text-slate-900">{t}</p>
               <p className="mt-1 text-sm text-slate-700">{d}</p>
             </Card>
@@ -180,7 +186,7 @@ export function ComoFuncionaPage() {
             </ul>
           </Card>
         </div>
-        <p className="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800">
+        <p className="rounded-lg border border-slate-200 bg-superficie p-3 text-sm text-slate-800">
           <strong>Limite observado:</strong> as defesas reduzem o risco, mas{" "}
           <strong>não prometemos imunidade a prompt injection</strong>. Os resultados dos testes estão na avaliação acima
           (métricas “Injeção na pergunta” e “Injeção no documento”).

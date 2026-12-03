@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chat/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Perguntar ao assistente com streaming de observabilidade (SSE)
+         * @description Mesma pipeline e mesmo corpo do /api/v1/chat, mas em Server-Sent Events: mostra ao vivo as etapas (spans), os logs de decisão e as métricas da resposta, e termina com o evento `resposta` (ou `erro`) e o evento `fim`.
+         */
+        post: operations["chat_stream_api_v1_chat_stream_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documentos": {
         parameters: {
             query?: never;
@@ -1017,6 +1037,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErroModelo"];
+                };
+            };
+        };
+    };
+    chat_stream_api_v1_chat_stream_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerguntaRequest"];
+            };
+        };
+        responses: {
+            /** @description Eventos SSE: spans, logs e métricas da pipeline e, por fim, a resposta */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Endereço bloqueado temporariamente por varredura ou força bruta */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Limite de requisições excedido (10/min e 60/h por IP) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErroLimite"];
                 };
             };
         };

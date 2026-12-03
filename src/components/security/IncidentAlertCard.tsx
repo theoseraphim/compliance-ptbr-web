@@ -7,7 +7,7 @@ const SEVERIDADE: Record<AlertaIncidente["severidade"], string> = {
   baixa: "bg-recusa-50 text-recusa-700",
   media: "bg-humano-50 text-humano-800",
   alta: "bg-bloqueio-50 text-bloqueio-800",
-  critica: "bg-bloqueio-800 text-white",
+  critica: "bg-bloqueio-500 text-white",
 };
 
 function Lista({ titulo, itens }: { titulo: string; itens: string[] }) {

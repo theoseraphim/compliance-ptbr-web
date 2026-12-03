@@ -7,7 +7,7 @@ import { EmptyState } from "../ui/EmptyState";
 export function RegistroRespostas({ registros }: { registros: RegistroResposta[] }) {
   if (registros.length === 0) return <EmptyState titulo="Nenhuma resposta registrada ainda." />;
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-superficie">
       <table className="w-full min-w-[40rem] text-left text-sm">
         <caption className="sr-only">Últimas respostas do assistente</caption>
         <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">

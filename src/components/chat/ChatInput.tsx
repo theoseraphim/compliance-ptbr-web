@@ -1,6 +1,7 @@
 import { type FormEvent, type KeyboardEvent, useId, useState } from "react";
 
 import { Button } from "../ui/Button";
+import { Icone } from "../ui/Icone";
 
 const MAX = 800;
 
@@ -26,7 +27,7 @@ export function ChatInput({ onEnviar, enviando }: { onEnviar: (texto: string) =>
 
   return (
     <form onSubmit={enviar} className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="sr-only">
         Sua pergunta
       </label>
       <textarea
@@ -37,7 +38,7 @@ export function ChatInput({ onEnviar, enviando }: { onEnviar: (texto: string) =>
         onChange={(e) => setTexto(e.target.value)}
         onKeyDown={onKeyDown}
         placeholder="Ex.: Posso solicitar resgate com 20 dias?"
-        className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-base"
+        className="w-full resize-none rounded-xl border border-slate-200 bg-superficie-2 p-3 text-base text-slate-900 placeholder:text-slate-500 focus:border-marca-400 focus:bg-superficie"
         aria-describedby={`${id}-contador`}
       />
       <div className="flex items-center justify-between gap-2">
@@ -45,7 +46,16 @@ export function ChatInput({ onEnviar, enviando }: { onEnviar: (texto: string) =>
           {texto.length}/{MAX} · Enter envia, Shift+Enter quebra linha
         </span>
         <Button type="submit" disabled={!valido || enviando}>
-          {enviando ? "Enviando…" : "Perguntar"}
+          {enviando ? (
+            <>
+              <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+              Pensando…
+            </>
+          ) : (
+            <>
+              Perguntar <Icone nome="seta" className="h-4 w-4" />
+            </>
+          )}
         </Button>
       </div>
     </form>

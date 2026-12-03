@@ -61,7 +61,7 @@ export function Drawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
-        className="relative max-h-[85vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-h-none sm:w-[28rem] sm:rounded-none"
+        className="relative max-h-[85vh] w-full overflow-y-auto rounded-t-2xl bg-superficie p-5 shadow-xl sm:max-h-none sm:w-[28rem] sm:rounded-none"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id={tituloId} className="text-lg font-semibold">
