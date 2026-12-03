@@ -54,7 +54,7 @@ export function AtendimentoThread({
                   sistema
                     ? "rounded-lg bg-slate-100 px-3 py-1.5 text-xs text-slate-600"
                     : `max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
-                        minha ? "bg-marca-600 text-white" : "border border-slate-200 bg-white text-slate-900"
+                        minha ? "bg-marca-600 text-white" : "border border-slate-200 bg-superficie text-slate-900"
                       }`
                 }
               >
@@ -84,7 +84,7 @@ export function AtendimentoThread({
                 key={r}
                 type="button"
                 onClick={() => setTexto(r)}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-left text-xs text-slate-700 hover:bg-slate-100"
+                className="min-h-11 rounded-lg border border-slate-300 bg-superficie px-3 text-left text-xs text-slate-700 hover:bg-slate-100"
               >
                 {r.length > 60 ? `${r.slice(0, 57)}…` : r}
               </button>
@@ -101,7 +101,7 @@ export function AtendimentoThread({
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder={papel === "atendente" ? "Escreva a resposta ao cliente" : "Escreva para a equipe (sem dados pessoais reais)"}
-          className="w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"
+          className="w-full rounded-lg border border-slate-300 bg-superficie p-2 text-sm"
         />
         {enviar.isError && <ErrorState mensagem="Não foi possível enviar. Tente de novo." />}
         <div className="flex justify-end">

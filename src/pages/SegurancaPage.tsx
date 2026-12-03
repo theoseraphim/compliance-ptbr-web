@@ -5,6 +5,7 @@ import { Card } from "../components/ui/Card";
 import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
+import { PageHeader } from "../components/ui/PageHeader";
 
 const PROTECOES = [
   ["Limite de requisições", "Cada endereço pode fazer até 10 perguntas por minuto e 60 por hora. Acima disso, a API pede para esperar."],
@@ -17,18 +18,23 @@ export function SegurancaPage() {
   const alertas = useAlertas();
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold text-slate-900">Segurança</h1>
-        <p className="text-slate-700">
-          A API se protege contra abuso e transforma eventos suspeitos em um alerta de incidente que qualquer pessoa da
-          equipe consegue ler: o que aconteceu, onde olhar e o que fazer agora.
-        </p>
-      </div>
+      <PageHeader
+        sobretitulo="Guardrails e incidentes"
+        icone="escudo"
+        titulo="Segurança"
+        lina="alerta"
+        descricao={
+          <p>
+            A API se protege contra abuso e transforma eventos suspeitos em um alerta de incidente que qualquer pessoa da
+            equipe consegue ler: o que aconteceu, onde olhar e o que fazer agora.
+          </p>
+        }
+      />
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {PROTECOES.map(([t, d]) => (
           <li key={t}>
-            <Card className="h-full">
+            <Card interativo className="h-full border-t-4 border-t-bloqueio-500">
               <p className="font-semibold text-slate-900">{t}</p>
               <p className="mt-1 text-sm text-slate-700">{d}</p>
             </Card>

@@ -6,6 +6,7 @@ import { DocumentViewer } from "../components/documents/DocumentViewer";
 import { FicticioBadge } from "../components/documents/VigenciaBadge";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
+import { Icone } from "../components/ui/Icone";
 
 export function DocumentoPage() {
   const { docId = "", versao = "" } = useParams();
@@ -15,8 +16,8 @@ export function DocumentoPage() {
 
   return (
     <div className="space-y-4">
-      <Link to="/documentos" className="inline-flex min-h-11 items-center text-sm text-marca-700 underline">
-        ← Todos os documentos
+      <Link to="/documentos" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-marca-700 hover:underline">
+        <Icone nome="seta" className="h-4 w-4 rotate-180" /> Todos os documentos
       </Link>
       {doc.isPending && <Spinner rotulo="Carregando documento" />}
       {doc.isError && (
@@ -27,8 +28,8 @@ export function DocumentoPage() {
       )}
       {doc.data && (
         <>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900">
+          <div className="flex flex-wrap items-center gap-2 rounded-3xl border border-slate-200 bg-superficie px-6 py-5 shadow-cartao">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               {doc.data.titulo} <span className="text-slate-500">v{doc.data.versao}</span>
             </h1>
             <FicticioBadge />

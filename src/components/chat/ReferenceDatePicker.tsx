@@ -22,7 +22,7 @@ export function ReferenceDatePicker({ valor, onMudar }: { valor: string; onMudar
         type="date"
         value={valor}
         onChange={(e) => e.target.value && onMudar(e.target.value)}
-        className="min-h-11 rounded-lg border border-slate-300 bg-white px-2"
+        className="min-h-10 rounded-xl border border-slate-300 bg-superficie px-2 text-slate-900"
       />
       {ATALHOS.map((a) => {
         const data = a.data();
@@ -32,8 +32,10 @@ export function ReferenceDatePicker({ valor, onMudar }: { valor: string; onMudar
             type="button"
             onClick={() => onMudar(data)}
             aria-pressed={valor === data}
-            className={`min-h-11 rounded-lg border px-3 ${
-              valor === data ? "border-marca-600 bg-marca-50 text-marca-700" : "border-slate-300 bg-white text-slate-700"
+            className={`min-h-10 rounded-full border px-3 text-xs font-semibold transition-colors ${
+              valor === data
+                ? "border-marca-500 bg-marca-50 text-marca-700"
+                : "border-slate-300 bg-superficie text-slate-700 hover:border-marca-400"
             }`}
           >
             {a.rotulo}

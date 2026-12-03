@@ -1,23 +1,161 @@
 @import "tailwindcss";
 
-/* Tokens de cor e tipografia. Contraste AA (4,5:1) nos textos sobre os fundos usados. */
+/*
+ * THJK Compliance: sistema de cores.
+ * Paleta da Lina: azul-petróleo (marca), laranja queimado (acento), neutros frios.
+ * Modo escuro: a classe .dark no <html> troca os mesmos tokens (componentes não precisam de "dark:").
+ * Contraste AA (4,5:1) nos textos sobre os fundos usados, nos dois temas.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --color-marca-50: #eff6ff;
-  --color-marca-100: #dbeafe;
-  --color-marca-600: #1d4ed8;
-  --color-marca-700: #1e40af;
-  --color-marca-900: #172554;
-  --color-ok-50: #f0fdf4;
-  --color-ok-700: #15803d;
-  --color-humano-50: #fffbeb;
-  --color-humano-800: #92400e;
-  --color-conflito-50: #faf5ff;
-  --color-conflito-800: #6b21a8;
-  --color-recusa-50: #f8fafc;
-  --color-recusa-700: #334155;
-  --color-bloqueio-50: #fef2f2;
-  --color-bloqueio-800: #991b1b;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Superfícies */
+  --color-superficie: #ffffff;
+  --color-superficie-2: #f8fafb;
+  --color-fundo: #f3f6f7;
+
+  /* Neutros (escala fria) */
+  --color-slate-50: #f4f7f8;
+  --color-slate-100: #eaf0f2;
+  --color-slate-200: #dbe4e7;
+  --color-slate-300: #c3d0d5;
+  --color-slate-400: #8fa3ab;
+  --color-slate-500: #5f727b;
+  --color-slate-600: #4a5b63;
+  --color-slate-700: #36454c;
+  --color-slate-800: #232f35;
+  --color-slate-900: #121b20;
+
+  /* Marca: azul-petróleo */
+  --color-marca-50: #eaf6f7;
+  --color-marca-100: #cdeaee;
+  --color-marca-200: #9fd4dc;
+  --color-marca-400: #3aa3b3;
+  --color-marca-500: #138597;
+  --color-marca-600: #0d6c7c;
+  --color-marca-700: #0a5764;
+  --color-marca-900: #073740;
+
+  /* Cores fixas (não mudam no tema escuro): fundos com texto branco */
+  --color-petroleo: #0d6c7c;
+  --color-laranja: #b54f1f;
+
+  /* Acento: laranja queimado */
+  --color-acento-50: #fdf1ea;
+  --color-acento-100: #fadcc9;
+  --color-acento-500: #d9622b;
+  --color-acento-600: #b54f1f;
+  --color-acento-700: #8f3e18;
+
+  /* Estados */
+  --color-ok-50: #effaf3;
+  --color-ok-500: #22a05a;
+  --color-ok-700: #157a42;
+  --color-humano-50: #fff7e8;
+  --color-humano-500: #e19a1b;
+  --color-humano-800: #8a4b0c;
+  --color-conflito-50: #f6f1fd;
+  --color-conflito-500: #8b5cf6;
+  --color-conflito-800: #5b2a9c;
+  --color-recusa-50: #f4f7f8;
+  --color-recusa-700: #36454c;
+  --color-bloqueio-50: #fdf0f0;
+  --color-bloqueio-500: #dc4646;
+  --color-bloqueio-800: #962020;
+
+  --color-yellow-50: #fffbe6;
+  --color-yellow-400: #f2c230;
+
+  --shadow-cartao: 0 1px 2px rgb(18 27 32 / 0.04), 0 4px 16px -6px rgb(18 27 32 / 0.08);
+  --shadow-elevado: 0 10px 40px -12px rgb(18 27 32 / 0.25);
+
+  --animate-entrar: entrar 0.25s ease-out both;
+  --animate-toast: toast 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-pulso-suave: pulso-suave 1.6s ease-in-out infinite;
+
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes toast {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pulso-suave {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* Tema escuro: mesmos nomes, valores invertidos. */
+.dark {
+  color-scheme: dark;
+  --color-superficie: #131f25;
+  --color-superficie-2: #17252c;
+  --color-fundo: #0c161a;
+
+  --color-slate-50: #0f1a1f;
+  --color-slate-100: #1a2a31;
+  --color-slate-200: #243841;
+  --color-slate-300: #344c56;
+  --color-slate-400: #5e7783;
+  --color-slate-500: #8fa5ae;
+  --color-slate-600: #a7bac2;
+  --color-slate-700: #bfcfd5;
+  --color-slate-800: #d9e4e8;
+  --color-slate-900: #eef4f6;
+
+  --color-marca-50: #0f2a30;
+  --color-marca-100: #a9dde5;
+  --color-marca-200: #1d4a53;
+  --color-marca-400: #4fbfcf;
+  --color-marca-500: #2aa5b7;
+  --color-marca-600: #0e7584;
+  --color-marca-700: #6fd0de;
+  --color-marca-900: #d3f1f5;
+
+  --color-acento-50: #2e1a10;
+  --color-acento-100: #4a2716;
+  --color-acento-500: #ef7c45;
+  --color-acento-600: #f39565;
+  --color-acento-700: #f7b08b;
+
+  --color-ok-50: #0f2a1c;
+  --color-ok-700: #6fd69b;
+  --color-humano-50: #2d2210;
+  --color-humano-800: #f3c27a;
+  --color-conflito-50: #21173a;
+  --color-conflito-800: #cbb2fb;
+  --color-recusa-50: #18252b;
+  --color-recusa-700: #bfcfd5;
+  --color-bloqueio-50: #321415;
+  --color-bloqueio-800: #f6a3a3;
+
+  --color-yellow-50: #2f2a10;
+  --color-yellow-400: #c9a227;
+
+  --shadow-cartao: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 18px -6px rgb(0 0 0 / 0.45);
+  --shadow-elevado: 0 12px 44px -12px rgb(0 0 0 / 0.7);
 }
 
 html {
@@ -25,17 +163,37 @@ html {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-fundo text-slate-900 antialiased;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Fundo com um brilho suave da marca no topo */
+.fundo-app {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--color-marca-500) 12%, transparent), transparent 70%),
+    radial-gradient(50rem 26rem at 100% 0%, color-mix(in oklab, var(--color-acento-500) 8%, transparent), transparent 70%);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-marca-600);
+  outline: 3px solid var(--color-marca-500);
   outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-marca-500) 30%, transparent);
 }
 
 /* Item de documento aberto a partir de uma citação */
 .item-destacado {
   @apply rounded-lg bg-yellow-50 ring-2 ring-yellow-400;
+}
+
+/* Barra de rolagem discreta */
+.rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,5 +203,14 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes encolher {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
   }
 }

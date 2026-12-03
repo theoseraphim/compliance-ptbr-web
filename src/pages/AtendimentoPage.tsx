@@ -12,6 +12,7 @@ import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorState } from "../components/ui/ErrorState";
 import { Spinner } from "../components/ui/Spinner";
 import { gravar, ler, remover, sessaoDoVisitante } from "../lib/armazenamento";
+import { PageHeader } from "../components/ui/PageHeader";
 
 const CHAVE_TOKEN = "cfp:token-atendente";
 
@@ -22,7 +23,7 @@ function TokenForm({ onToken }: { onToken: (t: string) => void }) {
     if (t.trim()) onToken(t.trim());
   }
   return (
-    <form onSubmit={enviar} className="max-w-md space-y-2 rounded-xl border border-slate-200 bg-white p-4">
+    <form onSubmit={enviar} className="max-w-md space-y-2 rounded-xl border border-slate-200 bg-superficie p-4">
       <label htmlFor="token-atendente" className="block text-sm font-medium text-slate-700">
         Token de atendente
       </label>
@@ -70,10 +71,13 @@ export function AtendimentoPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Área do atendente</h1>
-          <p className="text-slate-700">Perguntas que o assistente encaminhou para uma pessoa e chamados de suporte.</p>
-        </div>
+        <PageHeader
+          sobretitulo="Human in the loop"
+          icone="pessoas"
+          titulo="Área do atendente"
+          lina="bracos-cruzados"
+          descricao={<p>Perguntas que o assistente encaminhou para uma pessoa e chamados de suporte.</p>}
+        />
         {!demo && token && (
           <Button variante="secundario" onClick={sair}>
             Sair

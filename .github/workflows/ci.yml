@@ -8,12 +8,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   # Repositório do server (fonte da verdade do contrato da API).
   SERVER_REPO: theoseraphim/compliance-ptbr-server
 
 jobs:
-  build:
+  qualidade:
+    name: Qualidade (contrato, tipos, lint, testes)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +26,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - name: Instalar dependências
+        run: npm ci
       - name: Tipos gerados batem com o contrato
         run: npm run check:contract
       - name: Contrato igual ao da main do server
@@ -31,9 +37,49 @@ jobs:
             echo "::error::contracts/openapi.yaml difere do server. Rode: npm run sync:contract"
             exit 1
           fi
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run test
-      - run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Testes
+        run: npm run test
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "## THJK Compliance · web"
+            echo ""
+            echo "| Etapa | Resultado |"
+            echo "|---|---|"
+            echo "| Contrato da API | ${{ job.status == 'success' && 'ok' || 'ver log' }} |"
+            echo "| Tipos, lint e testes | ${{ job.status == 'success' && 'ok' || 'ver log' }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build e licenças
+    runs-on: ubuntu-latest
+    needs: qualidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build (inclui checagem de CSP)
+        run: npm run build
       - name: Licenças (nenhuma GPL, AGPL ou LGPL)
         run: npm run licenses
+      - name: Tamanho do bundle
+        if: always()
+        run: |
+          {
+            echo "## Build"
+            echo ""
+            echo "| Arquivo | Tamanho |"
+            echo "|---|---|"
+            if [ -d dist/assets ]; then
+              for f in dist/assets/*; do echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) |"; done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
