@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 
 import type { RespostaChat } from "../api/types";
-import { hojeSaoPaulo } from "./dates";
 import { gravar, ler, novoId } from "./armazenamento";
+import { hojeSaoPaulo } from "./dates";
+import { encerrar, type Rastro } from "./rastro";
 
 export interface Mensagem {
   id: string;
@@ -10,6 +11,8 @@ export interface Mensagem {
   data: string;
   estado: "pendente" | "ok" | "erro";
   resposta?: RespostaChat;
+  /** Traces, logs e métricas do streaming (quando o servidor tem /chat/stream). */
+  rastro?: Rastro;
   erro?: string;
   feedback?: "util" | "nao_util";
 }
@@ -36,7 +39,14 @@ function carregar(): Conversa[] {
   return salvas.map((c) => ({
     ...c,
     mensagens: c.mensagens.map((m) =>
-      m.estado === "pendente" ? { ...m, estado: "erro" as const, erro: "A consulta foi interrompida. Pergunte de novo." } : m,
+      m.estado === "pendente"
+        ? {
+            ...m,
+            estado: "erro" as const,
+            erro: "A consulta foi interrompida. Pergunte de novo.",
+            rastro: m.rastro ? encerrar(m.rastro, true) : undefined,
+          }
+        : m,
     ),
   }));
 }
