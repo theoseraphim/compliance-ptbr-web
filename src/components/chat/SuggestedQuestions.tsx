@@ -38,7 +38,8 @@ export function SuggestedQuestions({
             <Icone nome={g.icone} className="h-3.5 w-3.5" />
             {g.titulo}
           </h3>
-          <ul className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          {/* Folga em volta: a rolagem horizontal (celular) recortaria o botão que sobe e a sombra no hover. */}
+          <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 pt-1 sm:flex-wrap">
             {perguntas
               .filter((p) => p.grupo === g.id)
               .map((p) => (
