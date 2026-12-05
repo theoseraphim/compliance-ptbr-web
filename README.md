@@ -5,7 +5,9 @@
 Interface do **THJK Compliance** (desafio "Compliance que fala português"), do **THJK Team** (Théo, João, Kaique e Henrique): chat com a Lina, área do atendente, suporte, documentos, avaliação e segurança. O avaliador abre o link, sem login e sem instalar nada, e em menos de 1 minuto vê **resposta com fonte**, **"não sei, vou chamar alguém"** e os **números da avaliação**.
 
 - **Repositório principal (server: RAG, guardrails, modelos, avaliação):** https://github.com/theoseraphim/compliance-ptbr-server
-- **Demo:** `TODO(web)` (link público, Vercel ou Cloudflare Pages)
+- **Demo:** https://compliance-ptbr-web.vercel.app/
+- **API em produção:** https://compliance-ptbr-server-production.up.railway.app/
+- **Health check:** https://compliance-ptbr-server-production.up.railway.app/health
 
 ## Telas
 
@@ -64,6 +66,13 @@ Ver [.env.example](.env.example). `VITE_API_URL` vazio usa a mesma origem (proxy
 
 ## Deploy
 
+A solução encontra-se publicada:
+
+- Frontend: Vercel.
+- Backend: Railway.
+- Modelo: openai/gpt-oss-120b via Groq.
+- Demonstração acessível pelo navegador, sem instalação ou cadastro.
+
 A demo depende de uma API pública. A configuração da Vercel usa Node 24, instala com `npm ci`, executa `npm run build` e serve `dist`. As rotas da SPA apontam para `index.html`.
 
 1. Confira que `GET /health` na origem HTTPS do server devolve o JSON da API. Defina essa origem em `VITE_API_URL` no projeto Vercel.
@@ -75,15 +84,39 @@ Referências oficiais: [headers na Vercel](https://vercel.com/docs/project-confi
 
 ## Licenças
 
-Licença do projeto: [MIT](LICENSE). Dependências de produção: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (`npm run licenses`; nenhuma GPL, AGPL ou LGPL). `lightningcss` (dependência de **build** do Tailwind 4) é **MPL-2.0** e não vai no bundle servido. Imagens oficiais da Lina não estão incluídas; se forem usadas, ficam fora da licença MIT.
+Licença do projeto: [MIT](LICENSE). Dependências de produção: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (`npm run licenses`; nenhuma GPL, AGPL ou LGPL). `lightningcss` (dependência de **build** do Tailwind 4) é **MPL-2.0** e não vai no bundle servido. As imagens oficiais da Lina utilizadas no projeto estão em `public/lina/` e ficam fora da licença MIT.
 
 ## Uso de IA
 
 A estrutura e as telas foram geradas pelo Claude Code a partir da especificação do time e revisadas pelo time em pull request.
 
-## Trabalho pendente
+## Validação técnica
 
-- Configurar a origem HTTPS do server nos dois cabeçalhos quando o endereço estiver disponível.
-- Link da demo neste README e no README do server.
-- Lina (decisão 5): se as imagens forem liberadas, avatar no estado vazio e no aviso de encaminhamento, com crédito no rodapé (`src/components/layout/Footer.tsx`).
-- Teste manual antes da entrega: 375 px e desktop, só teclado, leitor de tela em uma resposta de cada status.
+Resultados da verificação local realizada durante a integração:
+
+- Vitest: 17 testes aprovados em 5 arquivos.
+- ESLint: verificação aprovada.
+- TypeScript: verificação aprovada.
+- Build de produção: concluído.
+- Verificação dos cabeçalhos: aprovada.
+- Integração com a API: testada na demonstração pública.
+
+Relatórios de avaliação do backend:
+
+- [DEV parcial](https://github.com/theoseraphim/compliance-ptbr-server/blob/main/reports/avaliacao_dev_groq_final.md)
+- [Holdout parcial](https://github.com/theoseraphim/compliance-ptbr-server/blob/main/reports/avaliacao_holdout_groq_final.md)
+
+As avaliações com modelo real permanecem incompletas devido a falhas do provedor.
+
+## Melhorias futuras e limitações
+
+- Ampliar os testes manuais de responsividade e acessibilidade.
+- Validar a navegação por teclado e leitores de tela.
+- Aprimorar o desempenho e reduzir o tamanho do bundle.
+- A disponibilidade das respostas depende dos limites do provedor de IA.
+
+## Equipe
+
+THJK Team - Hacklab Glina 2026, Desafio 7.
+
+As contribuições técnicas do backend e a documentação principal estão disponíveis no [repositório principal](https://github.com/theoseraphim/compliance-ptbr-server).
