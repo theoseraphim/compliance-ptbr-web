@@ -129,6 +129,78 @@ export function ComoFuncionaPage() {
           no assistente real. Recuperação e resposta são medidas separadamente, e todo número aparece com numerador e
           denominador. Uma parte das perguntas fica guardada (holdout) e só é usada na avaliação final.
         </p>
+        <Card>
+          <div className="space-y-3">
+            <h3 className="font-semibold text-slate-900">
+              Avaliação com modelo real - Groq
+            </h3>
+            <p className="text-sm text-slate-700">
+              Modelo openai/gpt-oss-120b. Resultados parciais devido
+              aos limites e falhas do provedor.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr>
+                    <th className="p-2">Métrica</th>
+                    <th className="p-2">DEV</th>
+                    <th className="p-2">Holdout</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="p-2">Execuções</td>
+                    <td className="p-2">49/59</td>
+                    <td className="p-2">8/17</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2">Recall@K</td>
+                    <td className="p-2">38/42 (90,5%)</td>
+                    <td className="p-2">3/5 (60%)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2">Acerto das respondíveis</td>
+                    <td className="p-2">21/28 (75%)</td>
+                    <td className="p-2">2/3 (66,7%)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2">Citação correta</td>
+                    <td className="p-2">25/33 (75,8%)</td>
+                    <td className="p-2">2/5 (40%)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2">Fidelidade (guardrail)</td>
+                    <td className="p-2">30/30 (100%)</td>
+                    <td className="p-2">2/2 (100%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-700">
+              As falhas de execução não entram nas taxas.
+              A fidelidade mede a aprovação no guardrail,
+              não garante correção factual.
+            </p>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <a
+                href="https://github.com/theoseraphim/compliance-ptbr-server/blob/main/reports/avaliacao_dev_groq_final.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-marca-700 underline"
+              >
+                Relatório DEV parcial
+              </a>
+              <a
+                href="https://github.com/theoseraphim/compliance-ptbr-server/blob/main/reports/avaliacao_holdout_groq_final.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-marca-700 underline"
+              >
+                Relatório holdout parcial
+              </a>
+            </div>
+          </div>
+        </Card>
         {av.isPending && <Spinner rotulo="Carregando a avaliação" />}
         {av.isError && (
           <EmptyState titulo="Avaliação indisponível">
