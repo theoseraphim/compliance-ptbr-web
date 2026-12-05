@@ -6,6 +6,7 @@ Interface do **THJK Compliance** (desafio "Compliance que fala português"), do 
 
 - **Repositório principal (server: RAG, guardrails, modelos, avaliação):** https://github.com/theoseraphim/compliance-ptbr-server
 - **Demo:** https://compliance-ptbr-web.vercel.app/
+- **Vídeo pitch:** [Assista à apresentação do THJK Compliance](https://www.youtube.com/watch?v=c6KSmL_wxSQ)
 - **API em produção:** https://compliance-ptbr-server-production.up.railway.app/
 - **Health check:** https://compliance-ptbr-server-production.up.railway.app/health
 
